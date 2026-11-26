@@ -111,6 +111,11 @@ export default function Product() {
           productOptions={productOptions}
           selectedVariant={selectedVariant}
         />
+        <wl-button
+          suppressHydrationWarning
+          product-id={product.id.split('/').pop()!}
+          variant-id={selectedVariant?.id.split('/').pop()}
+        />
         <br />
         <br />
         <p>

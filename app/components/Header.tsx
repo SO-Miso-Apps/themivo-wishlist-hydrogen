@@ -110,6 +110,7 @@ function HeaderCtas({
         </Suspense>
       </NavLink>
       <SearchToggle />
+      <wl-count suppressHydrationWarning />
       <CartToggle cart={cart} />
     </nav>
   );

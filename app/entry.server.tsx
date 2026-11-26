@@ -16,9 +16,19 @@ export default async function handleRequest(
 ) {
   const {nonce, header, NonceProvider} = createContentSecurityPolicy({
     shop: {
-      checkoutDomain: context.env.PUBLIC_CHECKOUT_DOMAIN,
+      checkoutDomain:
+        context.env.PUBLIC_CHECKOUT_DOMAIN || context.env.PUBLIC_STORE_DOMAIN,
       storeDomain: context.env.PUBLIC_STORE_DOMAIN,
     },
+    // Wishlist by Themivo: the script and its UI chunk load from the edge,
+    // which also answers its API calls.
+    scriptSrc: [
+      "'self'",
+      'https://cdn.shopify.com',
+      'https://shopify.com',
+      'https://wishlist-edge.themivo.com',
+    ],
+    connectSrc: ['https://wishlist-edge.themivo.com'],
   });
 
   const body = await renderToReadableStream(

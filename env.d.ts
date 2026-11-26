@@ -5,3 +5,10 @@
 
 // Enhance TypeScript's built-in typings.
 import '@total-typescript/ts-reset';
+
+declare global {
+  interface Env {
+    /** Wishlist API key (write scope), server only: mints customer tokens. */
+    WISHLIST_API_KEY?: string;
+  }
+}

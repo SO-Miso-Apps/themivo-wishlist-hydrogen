@@ -643,3 +643,32 @@ button.reset:hover:not(:has(> *)) {
   gap: 0.75rem;
   flex-wrap: wrap;
 }
+
+/*
+* --------------------------------------------------
+* Wishlist by Themivo
+* --------------------------------------------------
+*/
+.product-item {
+  position: relative;
+}
+
+.product-item wl-card-button {
+  position: absolute;
+  top: 0.5rem;
+  right: 0.5rem;
+}
+
+.header-ctas wl-count {
+  display: inline-flex;
+  align-items: center;
+}
+
+.product-main wl-button {
+  display: block;
+  margin-top: 1rem;
+}
+
+.wishlist {
+  padding: 1rem 0;
+}
